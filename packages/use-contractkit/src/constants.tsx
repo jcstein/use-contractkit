@@ -1,7 +1,7 @@
 import React from 'react';
 import { isMobile } from 'react-device-detect';
 
-import { ChainId, Provider } from './types';
+import { ChainId, Provider, WalletConnectProvider } from './types';
 import { isEthereumFromMetamask, isEthereumPresent } from './utils/ethereum';
 import {
   CELO,
@@ -11,6 +11,7 @@ import {
   LEDGER,
   METAMASK,
   PRIVATE_KEY,
+  STEAKWALLET,
   VALORA,
   WALLETCONNECT,
 } from './walletIcons';
@@ -34,7 +35,19 @@ export enum SupportedProviders {
   PrivateKey = 'Private key',
   Valora = 'Valora',
   WalletConnect = 'WalletConnect',
+  Steakwallet = 'Steakwallet',
 }
+
+export const WalletIds = {
+  Valora: 'd01c7758d741b363e637a817a09bcf579feae4db9f5bb16f599fdd1f66e2f974',
+  CeloWallet:
+    '36d854b702817e228d5c853c528d7bdb46f4bb041d255f67b82eb47111e5676b',
+  CeloDance: 'TODO',
+  CeloTerminal:
+    '8f8506b7f191a8ab95a8295fc8ca147aa152b1358bee4283d6ad2468d97e0ca4',
+  Steakwallet:
+    'afbd95522f4041c71dd4f1a065f971fd32372865b416f95a0b1db759ae33f2a7',
+};
 
 export enum WalletTypes {
   Valora = 'Valora',
@@ -51,7 +64,7 @@ export enum WalletTypes {
 }
 
 export const PROVIDERS: {
-  [K in SupportedProviders]: Provider;
+  [K in SupportedProviders]: Provider | WalletConnectProvider;
 } = {
   [SupportedProviders.Valora]: {
     name: SupportedProviders.Valora,
@@ -63,6 +76,8 @@ export const PROVIDERS: {
     showInList: () => true,
     listPriority: () => 0,
     installURL: 'https://valoraapp.com/',
+    walletConnectId: WalletIds.Valora,
+    getDeepLink: (uri: string) => `celo://wallet/wc?uri=${uri}`,
   },
   [SupportedProviders.WalletConnect]: {
     name: SupportedProviders.WalletConnect,
@@ -90,6 +105,12 @@ export const PROVIDERS: {
     canConnect: () => true,
     showInList: () => true,
     listPriority: () => (!isMobile ? 0 : 1),
+    walletConnectId: WalletIds.CeloWallet,
+    installURL: 'https://celowallet.app/',
+    getDeepLink: (uri: string) =>
+      `celowallet://wc?uri=${encodeURIComponent(uri)}`,
+    getDesktopLink: (uri: string) =>
+      `https://celowallet.app/wc?uri=${encodeURIComponent(uri)}`,
   },
   [SupportedProviders.CeloTerminal]: {
     name: SupportedProviders.CeloTerminal,
@@ -100,6 +121,8 @@ export const PROVIDERS: {
     canConnect: () => true,
     showInList: () => !isMobile,
     listPriority: () => 1,
+    installURL: 'https://celoterminal.com/',
+    walletConnectId: WalletIds.CeloTerminal,
   },
   [SupportedProviders.MetaMask]: {
     name: SupportedProviders.MetaMask,
@@ -172,6 +195,20 @@ export const PROVIDERS: {
     showInList: () => true,
     listPriority: () => 1,
     installURL: 'https://celo.dance/',
+    walletConnectId: WalletIds.CeloDance,
+    getDeepLink: (uri: string) => `celo://wallet/wc?uri=${uri}`,
+  },
+  [SupportedProviders.Steakwallet]: {
+    name: SupportedProviders.Steakwallet,
+    description: 'Scan a QR code to connect your wallet',
+    type: WalletTypes.WalletConnect,
+    icon: STEAKWALLET,
+    canConnect: () => true,
+    showInList: () => true,
+    listPriority: () => 0,
+    installURL: 'https://steakwallet.fi/',
+    walletConnectId: WalletIds.Steakwallet,
+    getDeepLink: (uri: string) => `steakwallet://wallet/wc?uri=${uri}`,
   },
 };
 
@@ -185,14 +222,15 @@ export const images = {
   [SupportedProviders.CeloTerminal]: CELO,
   [SupportedProviders.CeloExtensionWallet]: CHROME_EXTENSION_STORE,
   [SupportedProviders.PrivateKey]: PRIVATE_KEY,
+  [SupportedProviders.Steakwallet]: STEAKWALLET,
 } as const;
 
-export enum NetworkNames {
-  Alfajores = 'Alfajores',
-  Baklava = 'Baklava',
-  Mainnet = 'Mainnet',
-  Localhost = 'Localhost',
-}
+export const NetworkNames = {
+  Alfajores: 'Alfajores',
+  Baklava: 'Baklava',
+  Mainnet: 'Mainnet',
+  Localhost: 'Localhost',
+};
 
 export const Alfajores = {
   name: NetworkNames.Alfajores,
@@ -225,13 +263,6 @@ export const Localhost = {
   explorer: '',
   chainId: 1337,
 } as const;
-
-export enum WalletIds {
-  Valora = 'd01c7758d741b363e637a817a09bcf579feae4db9f5bb16f599fdd1f66e2f974',
-  CeloWallet = '36d854b702817e228d5c853c528d7bdb46f4bb041d255f67b82eb47111e5676b',
-  CeloDance = 'TODO',
-  CeloTerminal = '8f8506b7f191a8ab95a8295fc8ca147aa152b1358bee4283d6ad2468d97e0ca4',
-}
 
 /**
  * These wallets cannot have their networks

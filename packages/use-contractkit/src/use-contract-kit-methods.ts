@@ -86,6 +86,7 @@ export function useContractKitMethods(
           nextConnector.type,
           e
         );
+        console.log(e);
         const error =
           e instanceof Error ? e : new Error('Failed to initialise connector');
         dispatch('setConnectorInitError', error);

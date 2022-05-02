@@ -75,6 +75,9 @@ export function contractKitReducer(
 
     case 'destroy':
       clearPreviousConfig();
+      if (state.connector) {
+        void state.connector.close();
+      }
       return {
         ...state,
         address: null,

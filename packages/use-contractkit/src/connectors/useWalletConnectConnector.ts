@@ -2,7 +2,6 @@
 // import { SupportedMethods } from '@celo/wallet-walletconnect-v1';
 import { useEffect, useState } from 'react';
 
-import { WalletIds } from '../constants';
 import { Connector } from '../types';
 import { useContractKitInternal } from '../use-contractkit';
 import { useWalletVersion } from '../utils/useWalletVersion';
@@ -12,7 +11,7 @@ export function useWalletConnectConnector(
   onSubmit: (connector: Connector) => void,
   autoOpen: boolean,
   getDeeplinkUrl?: (uri: string) => string,
-  walletId?: WalletIds
+  walletId?: string
 ): string {
   const { network, feeCurrency, destroy, initConnector } =
     useContractKitInternal();

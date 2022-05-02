@@ -1,10 +1,9 @@
 // Uncomment with WCV2 support
 // import { useEffect, useState } from 'react';
 // import fetchWCWallets from './fetchWCWallets';
-import { WalletIds } from '../constants';
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function useWalletVersion(walletId?: WalletIds): number {
+export function useWalletVersion(walletId?: string): number {
   return 1;
 }
 

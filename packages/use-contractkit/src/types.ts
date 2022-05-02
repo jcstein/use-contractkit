@@ -1,7 +1,7 @@
 import { CeloTokenContract, ContractKit } from '@celo/contractkit';
 import React from 'react';
 
-import { NetworkNames, WalletIds, WalletTypes } from './constants';
+import { WalletTypes } from './constants';
 
 /**
  * ID of a Celo chain.
@@ -16,7 +16,7 @@ export enum ChainId {
  * Network connection information.
  */
 export interface Network {
-  name: NetworkNames;
+  name: string;
   rpcUrl: string;
   graphQl: string;
   explorer: string;
@@ -35,6 +35,12 @@ export interface Provider {
   showInList: () => boolean;
   listPriority: () => number;
   installURL?: string;
+}
+
+export interface WalletConnectProvider extends Provider {
+  walletConnectId?: string;
+  getDeepLink?: (uri: string) => string;
+  getDesktopLink?: (uri: string) => string;
 }
 
 /**
@@ -72,7 +78,7 @@ export interface WalletEntryLogos {
   lg: string;
 }
 export interface WalletEntry {
-  id: WalletIds;
+  id: string;
   name: string;
   description: string;
   homepage: string;
@@ -109,7 +115,5 @@ export interface WalletEntry {
     browserOnly: boolean;
   };
 }
-
-export type CustomWCWallet = Omit<WalletEntry, 'id'> & { id: string };
 
 export type AppRegistry = Record<string, WalletEntry>;

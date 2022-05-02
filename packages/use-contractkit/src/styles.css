@@ -585,9 +585,14 @@ Connect Modal
 */
 
 .use-ck-connect-container {
-  max-width: calc(min(90vw, 28rem));
-  max-height: calc(min(80vh, 35rem));
-  overflow: auto;
+  overflow: hidden !important;
+}
+
+@media (min-width: 900px) {
+  .use-ck-connect-container {
+    width: calc(min(90vw, 50rem));
+    height: calc(min(80vh, 35rem));
+  }
 }
 
 @tailwind components;

@@ -164,6 +164,15 @@ export default function Home(): React.ReactElement {
     setSending(false);
   };
 
+  const toggleDarkMode = useCallback(() => {
+    const html = document.getElementsByTagName('html')[0] as HTMLElement;
+    if (html.classList.contains('tw-dark')) {
+      html.classList.remove('tw-dark');
+    } else {
+      html.classList.add('tw-dark');
+    }
+  }, []);
+
   useEffect(() => {
     void fetchSummary();
   }, [fetchSummary]);
@@ -174,6 +183,14 @@ export default function Home(): React.ReactElement {
         <title>use-contractkit</title>
         <link rel="icon" href="/favicon.ico" />
       </Head>
+
+      {/* <div className="toggle-dark">
+        <span>Toggle modal's dark mode</span>
+        <label className="switch">
+          <input type="checkbox" onChange={toggleDarkMode} />
+          <span className="slider round"></span>
+        </label>
+      </div> */}
 
       <main className="max-w-screen-sm mx-auto py-10 md:py-20 px-4">
         <div className="font-semibold text-2xl">use-contractkit</div>
